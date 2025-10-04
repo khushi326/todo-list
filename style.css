@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+   
+    background: linear-gradient(135deg, #0f1c44, #3d2a76);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.todo-app {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px; 
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2); 
+}
+
+.title {
+    color: #000000;
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Input and Button Row */
+.row {
+    display: flex;
+    align-items: center;
+    background: #f5f5f5; 
+    border-radius: 30px; 
+    margin-bottom: 25px;
+    overflow: hidden; /* Ensures button corners align */
+}
+
+#input-box {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 20px;
+    font-size: 16px;
+}
+
+.row button {
+    border: none;
+    outline: none;
+    padding: 12px 30px;
+    background: #ff5722;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.row button:hover {
+    background: #e04e1e;
+}
+
+/* List Styling */
+#list-container {
+    list-style: none;
+    padding: 0;
+}
+
+#list-container li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    position: relative;
+    margin-top: 5px; 
+}
+
+/* Custom Checkbox Look */
+#list-container li::before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    border: 2px solid #ccc; 
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Task Text (to move it next to the custom checkbox) */
+#list-container li span.task-text {
+    margin-left: 35px; 
+    flex-grow: 1;
+}
+
+/* Delete 'x' Symbol */
+.delete-btn {
+    font-size: 20px;
+    color: #777; 
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.delete-btn:hover {
+    color: #ff5722; 
+}
+
+
+.checked {
+    color: #3f3434;
+}
+
+.checked .task-text {
+    text-decoration: line-through; 
+}
+
+.checked::before {
+    background-color: #ff5722; 
+    border-color: #ff5722;
+    /* Draws a checkmark */
+    content: '\2713'; /* Checkmark Unicode */
+    color: white;
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+}
